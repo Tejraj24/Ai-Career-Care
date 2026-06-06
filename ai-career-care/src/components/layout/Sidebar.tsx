@@ -1,7 +1,6 @@
 "use client";
-
-import { useState } from "react";
-
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Home,
   User,
@@ -10,30 +9,35 @@ import {
 } from "lucide-react";
 
 export default function Sidebar() {
-
-  const [activeItem, setActiveItem] = useState("Home");
+  
+  const pathname = usePathname();
 
   const navItems = [
     {
       name: "Home",
       icon: Home,
+      route: "/",
     },
 
     {
       name: "Profile",
       icon: User,
+      route: "/profile",
     },
 
     {
       name: "Settings",
       icon: Settings,
+      route:"/settings",
     },
 
     {
       name: "Logout",
       icon: LogOut,
+      route: "/logout",
     },
   ];
+
 
   return (
     <div className="w-full md:w-64 min-h-screen border-r p-4">
@@ -50,12 +54,11 @@ export default function Sidebar() {
 
           {navItems.map((item) => (
 
-            <a
+            <Link
               key={item.name}
-              href="#"
-              onClick={() => setActiveItem(item.name)}
+              href={item.route}
               className={`flex items-center gap-2 px-4 py-2 rounded ${
-                activeItem === item.name
+                pathname === item.route
                   ? "bg-gray-800 font-semibold"
                   : "hover:bg-gray-200"
               }`}
@@ -65,7 +68,7 @@ export default function Sidebar() {
 
               {item.name}
 
-            </a>
+            </Link>
 
           ))}
 
