@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/layout/Navbar";
+import Sidebar from "../components/layout/Sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +31,10 @@ return (
   >
     <body className="min-h-full flex flex-col">
       <Navbar />
-      {children}
+      <div className="flex">
+          <Sidebar />
+          {children}
+      </div>  
     </body>
   </html>
 );
